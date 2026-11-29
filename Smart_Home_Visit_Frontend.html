@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>SMART HOME VISIT | ระบบเยี่ยมบ้านอัจฉริยะ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{--bg:#081426;--panel:#101f35;--panel2:#142740;--line:rgba(160,190,220,.14);--text:#edf5ff;--muted:#91a6bf;--cyan:#53d8e8;--blue:#6d9cff;--violet:#a78bfa;--green:#43d6a0;--amber:#ffca75;--red:#ff788b;--shadow:0 18px 55px rgba(0,0,0,.25)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#15304e 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#25204b 0,transparent 30%),var(--bg);color:var(--text);font-family:'Prompt','Kanit',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:26px 18px;border-right:1px solid var(--line);background:rgba(7,18,33,.72);backdrop-filter:blur(18px);position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:5px 9px 28px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));display:grid;place-items:center;color:#061426;font-weight:800;box-shadow:0 8px 25px #53d8e844}.brand b{font-size:16px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.navlabel{color:#607895;font-size:10px;letter-spacing:1.8px;padding:15px 12px 8px}.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#9fb2c9;margin:4px 0;border:1px solid transparent;background:transparent;width:100%;text-align:left;transition:.2s}.nav:hover,.nav.active{background:linear-gradient(100deg,#1b3a55,#202d50);border-color:#5bd5e533;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidefoot{position:absolute;bottom:22px;left:20px;right:20px;padding:14px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:11px;line-height:1.7}.online{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 10px var(--green)}
+main{padding:28px clamp(18px,3vw,44px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.heading{font-size:clamp(23px,3vw,32px);font-weight:600;margin:4px 0}.sub{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:10px}.datepill,.userpill,.connection-pill{border:1px solid var(--line);background:#10223a;padding:10px 14px;border-radius:12px;font-size:12px;color:#c7d7e9}.connection-pill{display:inline-flex;align-items:center;gap:8px;min-height:39px;max-width:100%;white-space:normal;line-height:1.4}.connection-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--amber);box-shadow:0 0 10px currentColor}.connection-pill.connected{border-color:#43d6a055;color:#baf8df}.connection-pill.connected .connection-dot{background:var(--green)}.connection-pill.error{border-color:#ff788b55;color:#ffd2d9}.connection-pill.error .connection-dot{background:var(--red)}.connection-pill a{color:var(--cyan);font-size:11px;text-decoration:underline;white-space:nowrap}.userdot{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#081426;border-radius:50%;width:27px;height:27px;margin-right:7px;font-weight:700}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,rgba(21,42,67,.94),rgba(13,29,49,.94));border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;top:-42px;background:var(--glow,#53d8e8);opacity:.10;filter:blur(4px)}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#ffffff0d;font-size:17px}.statnum{font-size:31px;font-weight:600;margin:10px 0 1px;letter-spacing:-1px}.statnote{font-size:11px;color:#7890aa}.layout2{grid-template-columns:1.45fr 1fr}.cardtitle{font-size:15px;font-weight:500;margin:0 0 4px}.carddesc{font-size:11px;color:var(--muted);margin-bottom:17px}.barlist{display:grid;gap:15px}.barrow{display:grid;grid-template-columns:105px 1fr 35px;gap:12px;align-items:center;font-size:12px;color:#c0d0e1}.track{height:8px;background:#ffffff0d;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue))}.ringwrap{display:flex;align-items:center;gap:22px}.ring{width:126px;height:126px;border-radius:50%;background:#263c54;display:grid;place-items:center;position:relative;flex:none}.ring:before{content:"";position:absolute;inset:12px;background:#12243b;border-radius:50%}.ringcenter{z-index:1;text-align:center}.ringcenter b{font-size:25px;display:block}.ringcenter small{color:var(--muted);font-size:10px}.legend{display:grid;gap:11px;font-size:12px;color:#c2d1e1}.legend span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 13px}.sectionhead h3{margin:0;font-size:16px;font-weight:500}.btn{border:0;border-radius:11px;padding:10px 15px;background:linear-gradient(110deg,#48d6df,#7398ff);color:#07172a;font-weight:600;font-size:12px;box-shadow:0 8px 22px #53d8e822}.btn.secondary{background:#1b3552;color:#dbeaff;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#512536;color:#ffdce3;border:1px solid #ff788b44;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th{text-align:left;color:#7891ac;font-size:10px;font-weight:500;letter-spacing:1px;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #ffffff0a;font-size:12px;color:#d4e1ef}.table tr:last-child td{border-bottom:0}.tag{font-size:10px;padding:5px 9px;border-radius:30px;background:#ffffff0c;color:#b9cce0;white-space:nowrap}.tag.green{background:#1d594a55;color:#71e5ba}.tag.yellow{background:#72552155;color:#ffd17e}.tag.red{background:#6a2b3a66;color:#ff9eac}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#a9bdd2}.field input,.field select,.field textarea{width:100%;background:#0a1a2d;border:1px solid #29415b;color:#edf5ff;padding:12px 13px;border-radius:10px;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #53d8e817}.field textarea{min-height:85px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#58708a}.formsection{font-size:12px;color:var(--cyan);letter-spacing:.6px;margin:22px 0 13px;padding-bottom:9px;border-bottom:1px solid var(--line)}.formactions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}.notice{padding:12px 14px;border-radius:11px;background:#193a4c66;border:1px solid #53d8e833;color:#a9eaf0;font-size:11px;line-height:1.7;margin-bottom:17px}.empty{text-align:center;color:var(--muted);padding:28px;font-size:12px}.toast{position:fixed;right:22px;bottom:22px;background:#173a43;border:1px solid #43d6a0;color:#baf8df;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:10;max-width:90vw}.toast.show{display:block}.loader{display:none;color:var(--cyan);font-size:11px}.loader.show{display:inline}.smallmuted{color:var(--muted);font-size:11px}.mapbox{height:480px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1b2c}.maphint{font-size:11px;color:var(--muted);margin-top:10px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.sidebar{width:220px}.app{grid-template-columns:220px 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 8px 10px}.navlabel,.sidefoot{display:none}.navs{display:flex;overflow:auto;gap:5px}.nav{width:auto;white-space:nowrap;padding:9px 11px;font-size:11px}.nav .ico{display:none}main{padding:20px 14px 40px}.topbar{align-items:flex-start;flex-wrap:wrap}.topright{display:flex;flex-wrap:wrap;justify-content:flex-start;width:100%}.stats{gap:10px}.card{padding:15px}.statnum{font-size:25px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.ringwrap{gap:12px}.ring{width:105px;height:105px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">SH</div><div><b>SMART HOME VISIT</b><small>COMMUNITY HEALTH SYSTEM</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <div class="navs">
+    <button class="nav active" data-page="dashboard"><span class="ico">◫</span> ภาพรวม Dashboard</button>
+    <button class="nav" data-page="record"><span class="ico">＋</span> บันทึกเยี่ยมบ้าน</button>
+    <button class="nav" data-page="history"><span class="ico">▤</span> ประวัติการเยี่ยมบ้าน</button>
+  </div>
+  <div class="navlabel">SYSTEM</div>
+  <button class="nav" id="refreshBtn"><span class="ico">↻</span> รีเฟรชข้อมูล</button>
+  <div class="sidefoot">แหล่งข้อมูล<br><strong>Google Sheets</strong></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">DIGITAL COMMUNITY CARE</div><div class="heading" id="pageTitle">ภาพรวมระบบเยี่ยมบ้าน</div><div class="sub" id="pageSub">ติดตามการดูแลสุขภาพประชาชนในชุมชนอย่างเป็นระบบ</div></div><div class="topright"><div class="connection-pill loading" id="connectionStatus" role="status" aria-live="polite"><span class="connection-dot" aria-hidden="true"></span><span id="connectionText">กำลังเชื่อมต่อ Google Sheets...</span><a id="googleLoginLink" href="#" target="_blank" rel="noopener" hidden>ลงชื่อเข้าใช้ Google</a></div><div class="datepill" id="today"></div><div class="userpill"><span class="userdot">พ</span>เจ้าหน้าที่สาธารณสุข</div></div></header>
+
+  <section class="page active" id="dashboard">
+    <div class="grid stats">
+      <div class="card stat" style="--glow:var(--cyan)"><div class="stathead">ผู้ป่วยในทะเบียน <span class="staticon">♙</span></div><div class="statnum" id="sPatients">0</div><div class="statnote">จำนวนรหัสผู้ป่วยที่ลงทะเบียน</div></div>
+      <div class="card stat" style="--glow:var(--blue)"><div class="stathead">บันทึกเยี่ยมบ้าน <span class="staticon">⌂</span></div><div class="statnum" id="sVisits">0</div><div class="statnote">จำนวนครั้งที่บันทึกทั้งหมด</div></div>
+      <div class="card stat" style="--glow:var(--amber)"><div class="stathead">ต้องติดตาม <span class="staticon">◷</span></div><div class="statnum" id="sFollow">0</div><div class="statnote">รายการที่ถึงกำหนดหรือค้างติดตาม</div></div>
+      <div class="card stat" style="--glow:var(--red)"><div class="stathead">กลุ่มเร่งด่วน <span class="staticon">✚</span></div><div class="statnum" id="sUrgent">0</div><div class="statnote">รายการที่ระบุว่าต้องประเมินเร่งด่วน</div></div>
+    </div>
+    <div class="grid layout2">
+      <div class="card"><h3 class="cardtitle">จำนวนการเยี่ยมบ้านรายเดือน</h3><div class="carddesc">สรุปจากวันที่บันทึกในระบบ</div><div class="barlist" id="monthlyBars"><div class="empty">ยังไม่มีข้อมูล</div></div></div>
+      <div class="card"><h3 class="cardtitle">สัดส่วนระดับการติดตาม</h3><div class="carddesc">แสดงตามระดับที่เจ้าหน้าที่บันทึก</div><div class="ringwrap"><div class="ring"><div class="ringcenter"><b id="ringTotal">0</b><small>VISITS</small></div></div><div class="legend" id="riskLegend"><div><span style="background:var(--green)"></span>ปกติ 0</div><div><span style="background:var(--amber)"></span>ติดตาม 0</div><div><span style="background:var(--red)"></span>เร่งด่วน 0</div></div></div></div>
+    </div>
+    <div class="sectionhead"><h3>แผนที่ตำแหน่งเยี่ยมบ้าน</h3><span class="tag">SATELLITE VIEW</span></div>
+    <div class="card"><div id="homeVisitMap" class="mapbox"></div><div class="maphint">แผนที่เริ่มต้นจากภาพถ่ายดาวเทียม Esri World Imagery · หมุดจะแสดงเฉพาะรายการที่มีพิกัดละติจูด/ลองจิจูด</div></div>
+    <div class="sectionhead"><h3>รายการเยี่ยมบ้านล่าสุด</h3><button class="btn secondary" onclick="showPage('history')">ดูทั้งหมด →</button></div>
+    <div class="card tablewrap"><table class="table"><thead><tr><th>วันที่</th><th>รหัสผู้ป่วย</th><th>ชื่อผู้รับบริการ</th><th>หมู่บ้าน</th><th>ระดับติดตาม</th><th>นัดครั้งถัดไป</th></tr></thead><tbody id="recentRows"><tr><td colspan="6" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
+  </section>
+
+  <section class="page" id="record">
+    <div class="notice">แบบฟอร์มบันทึกการเยี่ยมบ้าน · กรุณากรอกข้อมูลตามที่ประเมินจริง และตรวจสอบความถูกต้องก่อนบันทึก ข้อมูลในเวอร์ชันต้นแบบนี้ไม่ควรใช้กับข้อมูลสุขภาพที่ระบุตัวบุคคลได้จนกว่าจะผ่านการอนุมัติด้านความปลอดภัยของหน่วยงาน</div>
+    <div class="card">
+      <form id="visitForm">
+        <div class="formsection">01 / ข้อมูลการเยี่ยมบ้าน</div>
+        <div class="formgrid">
+          <div class="field"><label>วันที่เยี่ยมบ้าน *</label><input type="date" name="visitDate" id="visitDate" required></div>
+          <div class="field"><label>รหัสผู้ป่วย *</label><input name="patientId" placeholder="เช่น H001" required maxlength="30"></div>
+          <div class="field"><label>ชื่อผู้รับบริการ</label><input name="patientName" placeholder="ชื่อ-สกุล" maxlength="120"></div>
+          <div class="field"><label>หมู่บ้าน / หมู่ที่</label><input name="village" placeholder="เช่น บ้านหนอง... หมู่ 4"></div>
+          <div class="field"><label>ประเภทผู้ป่วย</label><select name="patientType"><option value="">เลือกประเภท</option><option>ผู้สูงอายุ</option><option>ผู้ป่วยติดบ้าน</option><option>ผู้ป่วยติดเตียง</option><option>ผู้ป่วย NCD</option><option>ผู้พิการ</option><option>กลุ่มเปราะบาง</option><option>อื่น ๆ</option></select></div>
+          <div class="field"><label>ผู้เยี่ยม / ผู้บันทึก *</label><input name="officer" placeholder="ชื่อเจ้าหน้าที่ / อสม." required></div>
+        </div>
+        <div class="formsection">พิกัดตำแหน่งบ้าน / จุดเยี่ยม (ไม่บังคับ)</div>
+        <div class="formgrid"><div class="field"><label>ละติจูด (Latitude)</label><input name="latitude" id="latitude" type="number" step="any" placeholder="คลิกแผนที่เพื่อเลือกพิกัด"></div><div class="field"><label>ลองจิจูด (Longitude)</label><input name="longitude" id="longitude" type="number" step="any" placeholder="คลิกแผนที่เพื่อเลือกพิกัด"></div></div>
+        <div class="formsection">02 / ผลการประเมินสุขภาพ</div>
+        <div class="formgrid">
+          <div class="field"><label>ความดันโลหิต (mmHg)</label><input name="bp" placeholder="เช่น 130/80"></div>
+          <div class="field"><label>ชีพจร (ครั้ง/นาที)</label><input type="number" name="pulse" min="0" max="250" placeholder="เช่น 78"></div>
+          <div class="field"><label>อุณหภูมิ (°C)</label><input type="number" name="temperature" min="30" max="45" step="0.1" placeholder="เช่น 36.8"></div>
+          <div class="field"><label>น้ำหนัก (กก.)</label><input type="number" name="weight" min="0" max="400" step="0.1"></div>
+          <div class="field"><label>ระดับน้ำตาลในเลือด (mg/dL)</label><input type="number" name="bloodSugar" min="0" max="1000"></div>
+          <div class="field"><label>คะแนน ADL (ถ้ามี)</label><input type="number" name="adl" min="0" max="20" placeholder="0–20"></div>
+          <div class="field"><label>ระดับการติดตาม *</label><select name="riskLevel" required><option value="">เลือกระดับ</option><option value="ปกติ">ปกติ</option><option value="ติดตาม">ต้องติดตาม</option><option value="เร่งด่วน">เร่งด่วน / ประสานส่งต่อ</option></select></div>
+          <div class="field"><label>สภาพทั่วไป</label><select name="generalCondition"><option value="">เลือกผลประเมิน</option><option>คงที่</option><option>มีอาการเปลี่ยนแปลง</option><option>ต้องประเมินเพิ่มเติม</option></select></div>
+        </div>
+        <div class="formsection">03 / ปัญหาและการดูแล</div>
+        <div class="formgrid">
+          <div class="field full"><label>ปัญหาที่พบ</label><textarea name="problems" placeholder="ระบุปัญหาสุขภาพ จิตใจ สังคม หรือสิ่งแวดล้อม"></textarea></div>
+          <div class="field full"><label>การให้บริการ / คำแนะนำ</label><textarea name="intervention" placeholder="ระบุการดูแล คำแนะนำ หรือการประสานงาน"></textarea></div>
+          <div class="field"><label>สภาพแวดล้อม / ความปลอดภัย</label><select name="environment"><option value="">เลือกผลประเมิน</option><option>เหมาะสม</option><option>มีจุดเสี่ยง</option><option>ต้องปรับปรุง</option><option>ไม่ได้ประเมิน</option></select></div>
+          <div class="field"><label>การส่งต่อ</label><select name="referral"><option value="">ไม่มี / ไม่ได้ระบุ</option><option>ไม่ส่งต่อ</option><option>ประสาน รพช.</option><option>ประสานโรงพยาบาลอื่น</option><option>ส่งต่อฉุกเฉินตามระบบ</option></select></div>
+          <div class="field"><label>วันที่นัดเยี่ยมครั้งถัดไป</label><input type="date" name="nextVisitDate"></div>
+          <div class="field"><label>ผู้รับผิดชอบติดตาม</label><input name="followupOfficer" placeholder="ชื่อผู้รับผิดชอบ"></div>
+          <div class="field full"><label>หมายเหตุเพิ่มเติม</label><textarea name="notes" placeholder="ข้อมูลประกอบอื่น ๆ"></textarea></div>
+        </div>
+        <div class="formactions"><button type="reset" class="btn secondary">ล้างข้อมูล</button><button type="submit" class="btn" id="saveBtn">บันทึกข้อมูลเยี่ยมบ้าน ↗</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="history">
+    <div class="sectionhead" style="margin-top:0"><div><h3>ประวัติการเยี่ยมบ้าน</h3><div class="smallmuted">ค้นหาและตรวจสอบรายการที่บันทึกในระบบ</div></div><button class="btn" onclick="showPage('record')">＋ บันทึกใหม่</button></div>
+    <div class="card">
+      <div class="formgrid" style="margin-bottom:15px">
+        <div class="field"><label>ค้นหาด้วยรหัส / ชื่อ / หมู่บ้าน</label><input id="searchInput" placeholder="พิมพ์คำค้นหา..."></div>
+        <div class="field"><label>กรองระดับการติดตาม</label><select id="riskFilter"><option value="">ทุกระดับ</option><option>ปกติ</option><option>ติดตาม</option><option>เร่งด่วน</option></select></div>
+      </div>
+      <div class="tablewrap"><table class="table"><thead><tr><th>วันที่</th><th>รหัสผู้ป่วย</th><th>ชื่อผู้รับบริการ</th><th>หมู่บ้าน</th><th>ระดับติดตาม</th><th>นัดครั้งถัดไป</th><th>ผู้บันทึก</th></tr></thead><tbody id="historyRows"><tr><td colspan="7" class="empty">กำลังโหลดข้อมูล...</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// 1) นำ URL ของ Apps Script Web App ที่ลงท้ายด้วย /exec มาใส่ตรงนี้
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxmj8I5Oby8ccks7nuq_DmoquNVxBCmW1mYnnIW9SWeDtQLi_jMJIE5iayLfW90Kb4A/exec";
+let homeVisitMap, homeVisitMarkers;
+let allVisits = [], allPatients = [];
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('today').textContent = today.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+$('visitDate').value = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav[data-page]').forEach(n=>n.classList.toggle('active',n.dataset.page===id));const names={dashboard:['ภาพรวมระบบเยี่ยมบ้าน','ติดตามการดูแลสุขภาพประชาชนในชุมชนอย่างเป็นระบบ'],record:['บันทึกข้อมูลเยี่ยมบ้าน','บันทึกผลการประเมินและแผนติดตามรายบุคคล'],history:['ประวัติการเยี่ยมบ้าน','ค้นหาและตรวจสอบข้อมูลการติดตาม']};$('pageTitle').textContent=names[id][0];$('pageSub').textContent=names[id][1];if(id==='history')renderHistory();if(id==='dashboard')setTimeout(()=>{initHomeVisitMap();if(homeVisitMap)homeVisitMap.invalidateSize()},180)}
+document.querySelectorAll('.nav[data-page]').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+$('refreshBtn').addEventListener('click',loadData);
+let retryAfterGoogleLogin=false;
+$('googleLoginLink').addEventListener('click',()=>{retryAfterGoogleLogin=true});
+window.addEventListener('focus',()=>{if(retryAfterGoogleLogin){retryAfterGoogleLogin=false;setTimeout(loadData,600)}});
+function jsonp(params){return new Promise((resolve,reject)=>{if(!GAS_URL.startsWith('https://script.google.com/'))return reject(new Error('กรุณากำหนด GAS_URL ในไฟล์ HTML ก่อน'));const cb='cb_'+Date.now()+'_'+Math.floor(Math.random()*1e6);const s=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(new Error('หมดเวลารอการเชื่อมต่อ'))},20000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=data=>{cleanup();resolve(data)};params.callback=cb;s.src=GAS_URL+'?'+new URLSearchParams(params).toString();s.onerror=()=>{cleanup();reject(new Error('เรียก Apps Script ไม่ได้ กรุณาลงชื่อเข้าใช้ Google ด้วยบัญชีที่ได้รับสิทธิ์ และตรวจสิทธิ์ Web app'))};document.body.appendChild(s)})}
+async function api(action,data){return jsonp({action,payload:data?JSON.stringify(data):''})}
+function setConnection(state,msg,showLogin=false){const status=$('connectionStatus');status.classList.remove('loading','connected','error');status.classList.add(state);$('connectionText').textContent=msg;$('googleLoginLink').hidden=!showLogin;$('googleLoginLink').href=GAS_URL+'?action=health';status.setAttribute('aria-label','สถานะการเชื่อมต่อ: '+msg)}
+async function loadData(){setConnection('loading','กำลังเชื่อมต่อ Google Sheets...');try{const res=await api('getData');if(!res||!res.ok)throw new Error(res&&res.error?res.error:'โหลดข้อมูลไม่สำเร็จ');if(!Array.isArray(res.visits)||!Array.isArray(res.patients))throw new Error('รูปแบบข้อมูลจาก Google Sheets ไม่ถูกต้อง');allVisits=res.visits;allPatients=res.patients;renderDashboard();renderHistory();setConnection('connected','เชื่อมต่อ Google Sheets แล้ว')}catch(e){allVisits=[];allPatients=[];renderDashboard();renderHistory();const needsLogin=/ลงชื่อเข้าใช้ Google/.test(e.message);setConnection('error',needsLogin?'กรุณาลงชื่อเข้าใช้ Google ด้วยบัญชีที่ได้รับสิทธิ์':'เชื่อมต่อ Google Sheets ไม่สำเร็จ',needsLogin);toast('โหลดข้อมูลจาก Google Sheets ไม่สำเร็จ: '+e.message)}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateFmt(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'2-digit'})}
+function riskTag(v){const cls=v==='เร่งด่วน'?'red':v==='ติดตาม'?'yellow':'green';return `<span class="tag ${cls}">${esc(v||'ไม่ระบุ')}</span>`}
+function renderDashboard(){
+ $('sPatients').textContent=allPatients.length.toLocaleString('th-TH');$('sVisits').textContent=allVisits.length.toLocaleString('th-TH');
+ const due=allVisits.filter(v=>v.nextVisitDate&&new Date(v.nextVisitDate+'T00:00:00')<=new Date(new Date().toDateString())).length;
+ $('sFollow').textContent=due.toLocaleString('th-TH');$('sUrgent').textContent=allVisits.filter(v=>v.riskLevel==='เร่งด่วน').length.toLocaleString('th-TH');
+ const risks=['ปกติ','ติดตาม','เร่งด่วน'],colors=['var(--green)','var(--amber)','var(--red)'];const counts=risks.map(r=>allVisits.filter(v=>v.riskLevel===r).length);$('ringTotal').textContent=allVisits.length;
+ const total=Math.max(allVisits.length,1);let start=0;const parts=counts.map((n,i)=>{const a=start;start+=n/total*100;return `${colors[i]} ${a}% ${start}%`});document.querySelector('.ring').style.background=allVisits.length?`conic-gradient(${parts.join(',')})`:'conic-gradient(#263c54 0 100%)';
+ $('riskLegend').innerHTML=risks.map((r,i)=>`<div><span style="background:${colors[i]}"></span>${r} ${counts[i]}</div>`).join('');
+ const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({key,label:d.toLocaleDateString('th-TH',{month:'short'}),n:allVisits.filter(v=>String(v.visitDate||'').slice(0,7)===key).length})}
+ const max=Math.max(1,...months.map(m=>m.n));$('monthlyBars').innerHTML=months.map(m=>`<div class="barrow"><span>${m.label}</span><div class="track"><div class="fill" style="width:${m.n/max*100}%"></div></div><b>${m.n}</b></div>`).join('');
+ renderHomeVisitMarkers();
+ $('recentRows').innerHTML=allVisits.slice().sort((a,b)=>String(b.visitDate).localeCompare(String(a.visitDate))).slice(0,6).map(v=>`<tr><td>${dateFmt(v.visitDate)}</td><td>${esc(v.patientId)}</td><td>${esc(v.patientName||'—')}</td><td>${esc(v.village||'—')}</td><td>${riskTag(v.riskLevel)}</td><td>${dateFmt(v.nextVisitDate)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">ยังไม่มีข้อมูลการเยี่ยมบ้าน</td></tr>';
+}
+
+function initHomeVisitMap(){
+ if(typeof L==='undefined'||!$('homeVisitMap'))return;
+ if(!homeVisitMap){
+  homeVisitMap=L.map('homeVisitMap',{zoomControl:true}).setView([16.3,104.2],10);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}).addTo(homeVisitMap);
+  L.control.scale({metric:true,imperial:false}).addTo(homeVisitMap);
+  homeVisitMarkers=L.layerGroup().addTo(homeVisitMap);
+  homeVisitMap.on('click',e=>{const lat=$('latitude'),lng=$('longitude');if(lat&&lng){lat.value=e.latlng.lat.toFixed(6);lng.value=e.latlng.lng.toFixed(6);toast('เลือกพิกัดแล้ว: '+lat.value+', '+lng.value)}});
+ }
+ renderHomeVisitMarkers();
+}
+function renderHomeVisitMarkers(){
+ if(!homeVisitMap||!homeVisitMarkers)return;homeVisitMarkers.clearLayers();
+ allVisits.filter(v=>Number.isFinite(Number(v.latitude))&&Number.isFinite(Number(v.longitude))&&v.latitude!==''&&v.longitude!=='').forEach(v=>{
+  const color=v.riskLevel==='เร่งด่วน'?'#ff657d':v.riskLevel==='ติดตาม'?'#ffc15c':'#45d6a4';
+  const marker=L.circleMarker([Number(v.latitude),Number(v.longitude)],{radius:8,color:'#ffffff',weight:2,fillColor:color,fillOpacity:.95}).bindPopup(`<b>${esc(v.patientName||v.patientId||'ผู้รับบริการ')}</b><br>${esc(v.village||'ไม่ระบุหมู่บ้าน')}<br>ระดับติดตาม: ${esc(v.riskLevel||'ไม่ระบุ')}<br>วันที่เยี่ยม: ${dateFmt(v.visitDate)}`);
+  marker.addTo(homeVisitMarkers);
+ });
+}
+function renderHistory(){const q=($('searchInput')?.value||'').toLowerCase(),r=$('riskFilter')?.value||'';const rows=allVisits.filter(v=>(!r||v.riskLevel===r)&&(!q||[v.patientId,v.patientName,v.village,v.officer].some(x=>String(x||'').toLowerCase().includes(q)))).sort((a,b)=>String(b.visitDate).localeCompare(String(a.visitDate)));$('historyRows').innerHTML=rows.map(v=>`<tr><td>${dateFmt(v.visitDate)}</td><td>${esc(v.patientId)}</td><td>${esc(v.patientName||'—')}</td><td>${esc(v.village||'—')}</td><td>${riskTag(v.riskLevel)}</td><td>${dateFmt(v.nextVisitDate)}</td><td>${esc(v.officer||'—')}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">ไม่พบข้อมูล</td></tr>'}
+$('searchInput').addEventListener('input',renderHistory);$('riskFilter').addEventListener('change',renderHistory);
+$('visitForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveBtn');btn.disabled=true;btn.textContent='กำลังบันทึก...';const data=Object.fromEntries(new FormData(e.target).entries());try{const res=await api('saveVisit',data);if(!res.ok)throw new Error(res.error||'บันทึกไม่สำเร็จ');toast('บันทึกข้อมูลเรียบร้อย');e.target.reset();$('visitDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);await loadData();showPage('history')}catch(err){toast(err.message)}finally{btn.disabled=false;btn.textContent='บันทึกข้อมูลเยี่ยมบ้าน ↗'}});
+loadData();
+if(typeof L!=='undefined')initHomeVisitMap();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="initHomeVisitMap()"></script>
+</body>
+</html>
